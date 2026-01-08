@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My School Project</title>
+
+  <style>
+    /* ======= GLOBAL STYLES ======= */
+    :root {
+      --bg: #f4f6f8;
+      --text: #222;
+      --accent: #3a86ff;
+      --header-bg: #2b2d42;
+      --card-bg: #fff;
+    }
+
+    body.dark {
+      --bg: #1c1f2a;
+      --text: #f1f1f1;
+      --accent: #7ccfff;
+      --header-bg: #10131c;
+      --card-bg: #2a2f3d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    header {
+      background-color: var(--header-bg);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      margin-top: 0.5rem;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent);
+    }
+
+    #toggleTheme {
+      background: none;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 0.3rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-left: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    #toggleTheme:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    section {
+      display: none;
+      flex: 1;
+      padding: 3rem 2rem;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    footer {
+      background-color: var(--header-bg);
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    /* ======= CARD / FORM STYLING ======= */
+    form {
+      background: var(--card-bg);
+      max-width: 350px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    form:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    form h2 {
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    form input {
+      width: 100%;
+      padding: 0.6rem;
+      margin: 0.6rem 0 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    form button {
+      width: 100%;
+      padding: 0.7rem;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    form button:hover {
+      transform: scale(1.05);
+      background-color: #0058e4;
+    }
+
+    #message {
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+
+    /* ===== PROFILE CARD ===== */
+    .profile-card {
+      background: var(--card-bg);
+      max-width: 400px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .profile-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .profile-card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .logout-btn {
+      margin-top: 1rem;
+      background-color: crimson;
+      border: none;
+      color: white;
+      padding: 0.6rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      background-color: darkred;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      h2 { font-size: 1.5rem; }
+      p { font-size: 1rem; padding: 0 1rem; }
+      nav a { margin: 0 0.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>My School Project</h1>
+    <nav>
+      <a onclick="showSection('home')">Home</a>
+      <a onclick="showSection('about')">About</a>
+      <a onclick="showSection('login')">Login</a>
+      <a id="profileLink" style="display:none;" onclick="showSection('profile')">Profile</a>
+      <button id="toggleTheme">🌙 Dark Mode</button>
+    </nav>
+  </header>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="active">
+    <h2>Welcome!</h2>
+    <p>
+      This is my school project website, built entirely with HTML, CSS, and JavaScript in one file. It’s interactive, stylish, and fully responsive.
+    </p>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <h2>About This Project</h2>
+    <p>
+      Hi! I'm a student learning web development. This website demonstrates how HTML, CSS, and JavaScript work together — with animations, themes, and even a login system!
+    </p>
+  </section>
+
+  <!-- LOGIN SECTION -->
+  <section id="login">
+    <form id="loginForm">
+      <h2>Login</h2>
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter username" required />
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" required />
+      <button type="submit">Login</button>
+      <p id="message"></p>
+    </form>
+  </section>
+
+  <!-- PROFILE SECTION -->
+  <section id="profile">
+    <div class="profile-card">
+      <img src="https://i.pravatar.cc/100?img=3" alt="User Avatar">
+      <h3 id="profileName">Student</h3>
+      <p>Welcome to your profile! You are now logged in. 🎉</p>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 My School Project | Designed with ❤️</p>
+  </footer>
+
+  <script>
+    // ====== SECTION NAVIGATION ======
+    function showSection(id) {
+      document.querySelectorAll("section").forEach((sec) => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // ====== LOGIN FUNCTION ======
+    const loginForm = document.getElementById("loginForm");
+    const profileLink = document.getElementById("profileLink");
+
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const message = document.getElementById("message");
+
+      if (username === "student" && password === "1234") {
+        message.style.color = "limegreen";
+        message.textContent = "Login successful! Redirecting...";
+        setTimeout(() => {
+          document.getElementById("profileName").textContent = username;
+          showSection("profile");
+          profileLink.style.display = "inline";
+        }, 1000);
+      } else {
+        message.style.color = "red";
+        message.textContent = "Incorrect username or password.";
+      }
+    });
+
+    // ====== LOGOUT FUNCTION ======
+    function logout() {
+      alert("You have logged out!");
+      profileLink.style.display = "none";
+      showSection("login");
+      loginForm.reset();
+      document.getElementById("message").textContent = "";
+    }
+
+    // ====== DARK MODE TOGGLE ======
+    const toggleBtn = document.getElementById("toggleTheme");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+    });
+  </script>
+</body>
+</html>
